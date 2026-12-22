@@ -2,7 +2,6 @@ package dev.felipebornholdo.aviation.airport.application.exception;
 
 import java.time.Duration;
 
-/** Only safe classifications cross the provider boundary. */
 public final class ProviderFailure extends RuntimeException {
     public enum Kind { TRANSIENT, TIMEOUT, RATE_LIMITED, INVALID_RECORD, BAD_RESPONSE, UNAVAILABLE, REJECTED }
 

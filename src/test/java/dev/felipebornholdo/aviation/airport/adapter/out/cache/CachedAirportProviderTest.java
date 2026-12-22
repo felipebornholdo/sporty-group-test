@@ -144,7 +144,7 @@ class CachedAirportProviderTest {
         loadAirport(provider);
         ticker.advance(Duration.ofSeconds(10));
         for (int i = 0; i < 100; i++) assertThat(provider.findByIcao(CODE, deadline())).contains(AIRPORT);
-        assertThat(submissions.get()).isOne(); // Only the initial miss.
+        assertThat(submissions.get()).isOne();
         assertThat(background.calls.get()).isZero();
 
         refreshEligible.set(true);

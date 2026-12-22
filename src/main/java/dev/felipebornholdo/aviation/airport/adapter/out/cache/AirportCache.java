@@ -10,7 +10,6 @@ import java.time.Duration;
 import java.util.Objects;
 import java.util.Optional;
 
-/** Expiry and storage for one cached airport provider. */
 public final class AirportCache {
     enum Status { FRESH, STALE, NEGATIVE, MISS }
 

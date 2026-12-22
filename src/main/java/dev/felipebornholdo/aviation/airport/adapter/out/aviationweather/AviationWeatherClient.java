@@ -104,7 +104,7 @@ public final class AviationWeatherClient implements AutoCloseable {
             request.cancel();
             throw new ProviderFailure(Kind.BAD_RESPONSE);
         }
-        // Content-Length can be absent. Read at most one byte beyond the limit.
+        // One extra byte detects oversized responses without Content-Length.
         byte[] bytes = entity.getContent().readNBytes(maxBytes + 1);
         if (bytes.length > maxBytes) {
             request.cancel();

@@ -94,7 +94,6 @@ public final class AviationWeatherAdapter implements RefreshableAirportProvider 
     }
 
     private ProviderFailure rejected(IcaoCode code, boolean refresh, String reason) {
-        // A skipped background refresh is normal when a foreground request holds the permit.
         var event = refresh ? log.atDebug() : log.atInfo();
         event.addKeyValue("icao", code.value()).addKeyValue("reason", reason)
                 .addKeyValue("circuitState", breaker.getState().name())

@@ -7,7 +7,6 @@ import dev.felipebornholdo.aviation.airport.domain.IcaoCode;
 
 import java.util.Optional;
 
-/** The cache can also request a single, non-queueing attempt. */
 public interface RefreshableAirportProvider extends AirportProvider {
     boolean canRefresh();
     Optional<Airport> refresh(IcaoCode code, Deadline deadline);

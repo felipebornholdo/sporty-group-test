@@ -77,7 +77,7 @@ public final class ProviderRateLimiter {
                     queue.addLast(caller);
                     queued = true;
                 }
-                // Only the head waits for the clock. Others wake on handoff, pause or expiry.
+                // Only the head needs a permit timer. Other callers wake on notification or expiry.
                 TimeUnit.NANOSECONDS.timedWait(this, first ? delay : budget);
             }
             return false;

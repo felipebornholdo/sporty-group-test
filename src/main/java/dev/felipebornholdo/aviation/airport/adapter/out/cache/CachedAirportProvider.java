@@ -18,7 +18,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 
-/** Coordinates foreground lookups and background refreshes under one reservation per ICAO. */
 public final class CachedAirportProvider implements AirportProvider {
     private final RefreshableAirportProvider source;
     private final AirportCache cache;
@@ -55,7 +54,7 @@ public final class CachedAirportProvider implements AirportProvider {
         return flight.await(deadline);
     }
 
-    // Only the caller that reserved the key launches work, outside compute.
+    // Launch outside compute so the lookup cannot block updates to the map.
     private final class LookupDecision {
         private AirportCache.Read read;
         private InFlightLookup toStart;
